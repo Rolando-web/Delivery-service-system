@@ -1,0 +1,268 @@
+# DELIVERY SERVICE RESERVATION SYSTEM - SETUP GUIDE
+
+## System Overview
+A complete PHP-based delivery service reservation system with user authentication, booking management, payment processing, feedback system, and admin panel.
+
+## Features Implemented
+✅ User Authentication (Login, Register, Forgot Password)
+✅ User Dashboard with delivery tracking
+✅ Service Browsing Page with Images
+✅ Delivery Booking System
+✅ Payment Processing (Cash/Online)
+✅ PDF Receipt Generation
+✅ Admin Dashboard with statistics
+✅ Delivery Approval/Rejection
+✅ Service Management
+✅ Notification System
+✅ Customer Feedback & Rating System
+✅ Feedback Analytics for Admin
+
+## Installation Steps
+
+### 1. Database Setup
+- Import `database/schema.sql` into your MySQL database
+- Default admin credentials:
+  - Email: admin@delivery.com
+  - Password: admin123
+
+### 2. Configuration
+- Edit `config/database.php` if needed:
+  - Default host: localhost
+  - Default database: delivery_service
+  - Default username: root
+  - Default password: (empty)
+
+### 3. XAMPP Setup
+- Place the project folder in `htdocs` directory
+- Start Apache and MySQL services
+- Access the system at: `http://localhost/Delivery-Service-Reservation-System/`
+
+## System Structure
+
+### Database Tables (6 tables)
+1. **users** - User accounts (customers and admin)
+2. **delivery_services** - Available delivery service types
+3. **deliveries** - Delivery booking records
+4. **payments** - Payment transactions
+5. **notifications** - System notifications
+6. **feedback** - Customer ratings and reviews
+
+### User Section (`/user/`)
+- `dashboard.php` - User dashboard with delivery list
+- `services.php` - Browse services with images
+- `book-delivery.php` - Create new delivery booking
+- `payment.php` - Process payment
+- `feedback.php` - Submit feedback after delivery
+- `view-delivery.php` - View delivery details
+- `cancel-delivery.php` - Cancel pending delivery
+- `download-receipt.php` - Download PDF receipt
+
+### Admin Section (`/admin/`)
+- `dashboard.php` - Admin dashboard with statistics
+- `manage-delivery.php` - Manage all deliveries
+- `view-delivery.php` - View delivery details
+- `services.php` - Manage delivery services
+- `feedback.php` - View customer feedback & analytics
+- `notifications.php` - View system notifications
+
+### Authentication (`/auth/`)
+- `login.php` - User login
+- `register.php` - New user registration
+- `forgot-password.php` - Password recovery
+- `logout.php` - Session logout
+
+### Configuration (`/config/`)
+- `database.php` - Database connection class
+- `config.php` - Helper functions and constants
+
+## User Workflow
+
+### For Customers:
+1. Register/Login to the system
+2. Browse available services with images
+3. Click "Book This Service" to pre-select a service
+4. Fill in delivery details (pickup/dropoff addresses, date, time)
+5. Submit booking request
+6. Wait for admin approval
+7. Make payment (Cash or Online)
+8. Provide feedback and rating
+9. Download receipt PDF
+
+### For Admin:
+1. Login with admin credentials
+2. View dashboard statistics
+3. Review pending delivery requests
+4. Approve or reject deliveries
+5. Manage delivery services
+6. View customer feedback and ratings
+7. Monitor notifications
+
+## Service Types with Images
+The system includes 5 pre-configured services with professional images:
+
+1. **Express Delivery** 
+   - Image: Delivery van
+   - Price: $15/window
+   - Features: Same-day, Real-time tracking, Priority handling
+
+2. **Standard Delivery**
+   - Image: Packages
+   - Price: $8/window
+   - Features: Scheduled, Secure handling, Insurance included
+
+3. **Scheduled Delivery**
+   - Image: Calendar planning
+   - Price: $10/window
+   - Features: Flexible scheduling, Multiple time slots, SMS notifications
+
+4. **Special Handling**
+   - Image: Fragile package care
+   - Price: $20/window
+   - Features: Fragile items, White glove service, Extra insurance
+
+5. **Bulk Delivery**
+   - Image: Large truck
+   - Price: $25/window
+   - Features: Large volume, Multiple packages, Commercial services
+
+## Feedback System
+
+### Customer Features:
+- Rate delivery experience (1-5 stars)
+- Leave detailed comments
+- Update feedback if needed
+- Skip feedback option available
+
+### Admin Features:
+- View all customer feedback
+- Rating distribution analytics
+- Average rating calculation
+- Filter by rating level
+- View feedback by delivery
+
+## Color Scheme
+- Primary: Beige/Amber tones (#F5E6D3, #E8D4C4)
+- Accent: Amber/Brown (#8B7355)
+- Highlights: Gradient amber (#F59E0B to #B45309)
+
+## Security Features
+✅ Password hashing with PHP password_hash()
+✅ Prepared statements for SQL injection prevention
+✅ Session-based authentication
+✅ Role-based access control
+✅ Input sanitization
+✅ CSRF protection ready
+
+## Technologies Used
+- PHP 7.4+ with PDO
+- MySQL 5.7+
+- Tailwind CSS (CDN)
+- Font Awesome Icons
+- FPDF for PDF generation
+- Responsive design
+
+## Default Credentials
+
+### Admin Account:
+- Email: admin@delivery.com
+- Password: admin123
+
+### Test User Account:
+You can register a new user account through the registration page.
+
+## Payment Flow
+1. Customer books delivery → Status: Pending
+2. Admin reviews and approves → Status: Approved
+3. Customer makes payment → Status: Paid
+4. Customer provides feedback (optional)
+5. Customer downloads receipt
+
+## Notification System
+- New delivery request → Admin notification
+- Delivery approved/rejected → User notification
+- Payment successful → User notification
+- Real-time notification count badge
+
+## File Upload Notes
+This system does NOT include file upload functionality to keep it simple. All data is stored in the database.
+
+## Browser Support
+✅ Chrome/Edge (Recommended)
+✅ Firefox
+✅ Safari
+✅ Mobile responsive
+
+## Troubleshooting
+
+### Database Connection Error:
+- Verify MySQL is running
+- Check database credentials in `config/database.php`
+- Ensure database exists
+
+### Page Not Loading:
+- Check Apache is running
+- Verify .htaccess is enabled
+- Check file permissions
+
+### PDF Not Generating:
+- Ensure FPDF library is included
+- Check write permissions on temp directory
+- Verify delivery and payment records exist
+
+## Support & Customization
+The system is fully customizable. You can:
+- Add more service types
+- Modify color scheme in Tailwind classes
+- Add more notification types
+- Extend payment methods
+- Add email notifications
+- Implement SMS integration
+
+## Project Structure
+```
+Delivery-Service-Reservation-System/
+├── admin/
+│   ├── dashboard.php
+│   ├── manage-delivery.php
+│   ├── view-delivery.php
+│   ├── services.php
+│   ├── feedback.php
+│   └── notifications.php
+├── auth/
+│   ├── login.php
+│   ├── register.php
+│   ├── forgot-password.php
+│   └── logout.php
+├── config/
+│   ├── database.php
+│   └── config.php
+├── database/
+│   └── schema.sql
+├── user/
+│   ├── dashboard.php
+│   ├── services.php
+│   ├── book-delivery.php
+│   ├── payment.php
+│   ├── feedback.php
+│   ├── view-delivery.php
+│   ├── cancel-delivery.php
+│   └── download-receipt.php
+├── .htaccess
+└── index.php
+```
+
+## Future Enhancements (Optional)
+- Email notifications using PHPMailer
+- SMS notifications via Twilio
+- Google Maps integration for addresses
+- Real-time delivery tracking
+- Multiple payment gateway integration
+- Invoice generation
+- Advanced reporting
+- Customer support chat
+- Mobile app API
+
+---
+**Version:** 1.0
+**Last Updated:** 2024
+**License:** MIT

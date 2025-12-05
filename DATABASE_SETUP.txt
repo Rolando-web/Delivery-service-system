@@ -1,0 +1,62 @@
+# Database Setup Instructions
+
+## Option 1: Fresh Installation (Recommended)
+If you're setting up the database for the first time:
+
+1. Open phpMyAdmin or MySQL command line
+2. Run the complete schema: `database/schema.sql`
+3. This will create:
+   - delivery_service database
+   - All 6 tables (users, delivery_services, deliveries, payments, notifications, feedback)
+   - Default admin user (admin@delivery.com / admin123)
+   - Sample services
+
+## Option 2: Add Missing Feedback Table
+If you already have the database but are missing the feedback table:
+
+1. Open phpMyAdmin or MySQL command line
+2. Run: `database/add_feedback_table.sql`
+3. This will add only the feedback table
+
+## Quick MySQL Command Line Setup
+
+```bash
+# For fresh installation
+mysql -u root -p < database/schema.sql
+
+# For adding feedback table only
+mysql -u root -p delivery_service < database/add_feedback_table.sql
+```
+
+## Verify Installation
+
+After running the SQL, verify that you have these tables:
+1. users
+2. delivery_services
+3. deliveries
+4. payments
+5. notifications
+6. feedback
+
+## Default Login Credentials
+
+**Admin Account:**
+- Email: admin@delivery.com
+- Password: admin123
+
+**Test User Account:**
+- Email: user@delivery.com
+- Password: user123
+
+## Troubleshooting
+
+**Error: Table 'delivery_service.feedback' doesn't exist**
+- Solution: Run `database/add_feedback_table.sql`
+
+**Error: Unknown column 'p.created_at'**
+- Solution: This has been fixed in the reports.php file (uses payment_date instead)
+
+**Cannot connect to database:**
+- Check `config/database.php` settings
+- Verify MySQL is running
+- Check username/password are correct
