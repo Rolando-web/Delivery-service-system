@@ -192,8 +192,8 @@ $flash = getFlashMessage();
                                     // If empty, try to extract from transaction_id
                                     if (empty($method) && strpos($r['transaction_id'], '_TXN') !== false) {
                                         $method = explode('_TXN', $r['transaction_id'])[0];
-                                    } elseif ($method === 'online') {
-                                        $method = 'GCASH/PAYMAYA';
+                                    } elseif (empty($method)) {
+                                        $method = 'N/A';
                                     }
                                     echo strtoupper($method);
                                     ?>
@@ -268,8 +268,8 @@ $flash = getFlashMessage();
                                         $method = $h['payment_method'];
                                         if (empty($method) && strpos($h['transaction_id'], '_TXN') !== false) {
                                             $method = explode('_TXN', $h['transaction_id'])[0];
-                                        } elseif ($method === 'online') {
-                                            $method = 'GCASH/PAYMAYA';
+                                        } elseif (empty($method)) {
+                                            $method = 'N/A';
                                         }
                                         echo strtoupper($method);
                                         ?>

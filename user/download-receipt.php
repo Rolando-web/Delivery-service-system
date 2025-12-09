@@ -96,7 +96,18 @@ $delivery = $stmt->fetch();
                     </div>
                     <div class="flex justify-between">
                         <span class="text-gray-500">Payment Method:</span>
-                        <span class="font-medium text-gray-800"><?php echo ucfirst($delivery['payment_method'] ?? 'Cash'); ?></span>
+                        <span class="font-medium text-gray-800">
+                            <?php 
+                            $method = $delivery['payment_method'];
+                            // If empty, try to extract from transaction_id
+                            if (empty($method) && !empty($delivery['transaction_id']) && strpos($delivery['transaction_id'], '_TXN') !== false) {
+                                $method = explode('_TXN', $delivery['transaction_id'])[0];
+                            } elseif (empty($method)) {
+                                $method = 'CASH';
+                            }
+                            echo strtoupper($method);
+                            ?>
+                        </span>
                     </div>
                     <?php if ($delivery['transaction_id']): ?>
                     <div class="flex justify-between">

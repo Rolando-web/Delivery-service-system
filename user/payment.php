@@ -83,11 +83,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $query = "INSERT INTO payments (delivery_id, amount, payment_method, payment_status, transaction_id) 
                      VALUES (:delivery_id, :amount, :payment_method, :payment_status, :transaction_id)";
             $stmt = $db->prepare($query);
-            $stmt->bindParam(':delivery_id', $delivery_id);
-            $stmt->bindParam(':amount', $delivery['total_cost']);
-            $stmt->bindParam(':payment_method', $payment_method);
-            $stmt->bindParam(':payment_status', $payment_status);
-            $stmt->bindParam(':transaction_id', $transaction_id);
+            $stmt->bindValue(':delivery_id', $delivery_id);
+            $stmt->bindValue(':amount', $delivery['total_cost']);
+            $stmt->bindValue(':payment_method', $payment_option); // Use $payment_option directly
+            $stmt->bindValue(':payment_status', $payment_status);
+            $stmt->bindValue(':transaction_id', $transaction_id);
             $stmt->execute();
 
             // If cash, mark delivery as paid immediately
